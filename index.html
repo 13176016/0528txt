@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orchestrate the Future | AI Agent 暗色魔幻教學</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Background Glows -->
+    <div class="glow-sphere sphere-1"></div>
+    <div class="glow-sphere sphere-2"></div>
+    <div class="glow-sphere sphere-3"></div>
+
+    <nav class="glass-nav">
+        <div class="logo">ORCHESTRA<span>.AI</span></div>
+        <div class="nav-links">
+            <a href="#calculator">計算器</a>
+            <a href="#simulator">模擬器</a>
+            <a href="#resources">資源</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1 class="glitch-text" data-text="Orchestrate the Future.">Orchestrate the Future.</h1>
+        <p class="subtitle">從一問一答，到多 Agent 協奏曲。掌握新時代的 AI 生產力架構。</p>
+        <div class="hero-cta">
+            <a href="#simulator" class="btn-neon">進入模擬器</a>
+        </div>
+    </header>
+
+    <section id="calculator" class="section">
+        <div class="container">
+            <h2 class="section-title">痛點解析：你浪費了多少生命？</h2>
+            <div class="calc-card glass-card">
+                <div class="calc-input">
+                    <label>每日重複性任務時數 (小時)</label>
+                    <input type="range" id="hours-slider" min="1" max="10" value="3">
+                    <span id="hours-display">3 小時</span>
+                </div>
+                <div class="calc-result">
+                    <div class="result-item">
+                        <small>每月浪費</small>
+                        <span id="monthly-waste">60</span>
+                        <small>小時</small>
+                    </div>
+                    <div class="result-item highlight">
+                        <small>AI Agent 節省成本</small>
+                        <span id="savings-percent">85%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="simulator" class="section">
+        <div class="container">
+            <h2 class="section-title">互動式工作流模擬器</h2>
+            <div class="sim-wrapper">
+                <div class="sim-grid glass-card">
+                    <div class="sim-controls">
+                        <button class="role-btn active" data-role="engineer">工程師開發</button>
+                        <button class="role-btn" data-role="accountant">會計師流程</button>
+                        <button class="role-btn" data-role="lawyer">律師審閱</button>
+                        <button class="role-btn" data-role="researcher">研究員流</button>
+                    </div>
+                    
+                    <div class="sim-stage">
+                        <svg class="flow-svg" viewBox="0 0 800 400">
+                            <!-- Paths will be drawn here by JS -->
+                            <defs>
+                                <linearGradient id="laserGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="transparent" />
+                                    <stop offset="50%" stop-color="#00f3ff" />
+                                    <stop offset="100%" stop-color="transparent" />
+                                </linearGradient>
+                            </defs>
+                            <g id="connections"></g>
+                            <g id="nodes"></g>
+                        </svg>
+                        <div id="sim-status" class="sim-status">準備緒...</div>
+                        <button id="start-sim" class="btn-neon">開始模擬運作</button>
+                    </div>
+
+                    <div class="sim-console">
+                        <div class="console-header">LIVE CONSOLE</div>
+                        <div id="console-output" class="console-content"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="resources" class="section">
+        <div class="container">
+            <h2 class="section-title">資源與 Prompt 範本</h2>
+            <div class="resource-grid">
+                <div class="code-block-wrapper glass-card">
+                    <div class="code-header">
+                        <span>System Architecture Prompt</span>
+                        <button class="copy-btn" data-target="prompt-text">一鍵複製</button>
+                    </div>
+                    <pre id="prompt-text">
+# Multi-Agent Orchestration Template
+Role: PM, Engineer, Inspector, HeavyUser
+Workflow: Dynamic Assignment
+Rules: rule.md, task.md
+Logs: history, functions, debug
+                    </pre>
+                </div>
+                <div class="skill-link-card glass-card">
+                    <h3>學習資源</h3>
+                    <p>深入了解 Claude Skills 與 Agent 自動化</p>
+                    <a href="https://grenade.tw/blog/claude-skills-github-2026/" target="_blank" class="link-neon">瀏覽外部資源 →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2026 ORCHESTRA AGENT SYSTEM. Built with Dark Magic.</p>
+    </footer>
+
+    <!-- Result Modal (Hidden by default) -->
+    <div id="result-modal" class="modal">
+        <div class="modal-content glass-card">
+            <h3>✅ 任務執行完成</h3>
+            <div id="modal-json" class="json-display"></div>
+            <button class="close-modal">確認</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
